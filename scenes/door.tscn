@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cdmur0x4lsx6w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0q3kn"]
+size = Vector2(12, 29)
+
+[node name="Door" type="Node2D" unique_id=1719917370]
+
+[node name="door" type="StaticBody2D" parent="." unique_id=1778996737]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="door" unique_id=1130305693]
+position = Vector2(6, 14.5)
+shape = SubResource("RectangleShape2D_0q3kn")

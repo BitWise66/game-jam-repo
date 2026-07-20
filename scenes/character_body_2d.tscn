@@ -35,7 +35,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_t53lx")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"idle",
 "speed": 5.0
 }]
 
@@ -48,7 +48,13 @@ script = ExtResource("1_g2brh")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=458069318]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_3ci2m")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=370742537]
 position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_3ci2m")
+
+[node name="Camera2D2" type="Camera2D" parent="." unique_id=2118985828]
+zoom = Vector2(3, 3)
+position_smoothing_enabled = true
