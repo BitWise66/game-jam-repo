@@ -1,6 +1,7 @@
 extends Node
 
 var mannequine_factory := preload("res://scenes/mannequine_factory.tscn")
+var house = preload("res://scenes/house.tscn")
 var player = preload("res://scenes/character_body_2d.tscn")
 var main = preload("res://scenes/main.tscn")
 var player_position = Vector2(587,308)
@@ -18,6 +19,12 @@ func on_door_entered(room,main_position):
 			player_position.x += 10
 			player_main_position = main_position
 			player_main_position.x += 25
+		"house_door":
+				get_tree().change_scene_to_packed(house)
+				player_position=Vector2(1112,541)
+				player_position.x -= 10
+				player_main_position = main_position
+				player_main_position.x += 25
 			
 		"main":
 			get_tree().change_scene_to_packed(main)
