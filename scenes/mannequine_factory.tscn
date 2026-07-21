@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://r3gkuthl41eo"]
 
+[ext_resource type="Script" uid="uid://djg2frp8ixf6i" path="res://scripts/mannequine_factory.gd" id="1_wq3yu"]
 [ext_resource type="Texture2D" uid="uid://bjm18x6g3cmjk" path="res://assets/sprites/world_tileset.png" id="1_xwup0"]
 [ext_resource type="PackedScene" uid="uid://dg32872k3l8pn" path="res://scenes/character_body_2d.tscn" id="2_hnndr"]
+[ext_resource type="Texture2D" uid="uid://bil3a4aq85n3e" path="res://assets/sprites/Wooden crate.jpg" id="3_5p6vo"]
+[ext_resource type="Texture2D" uid="uid://gjepgherar14" path="res://assets/sprites/Mannequin.png" id="4_wq3yu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hi604"]
 texture = ExtResource("1_xwup0")
@@ -139,7 +142,14 @@ sources/0 = SubResource("TileSetAtlasSource_hi604")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hi604"]
 size = Vector2(9, 87)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0q3kn"]
+size = Vector2(46, 46)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0q3kn"]
+radius = 15.0
+
 [node name="Mannequine factory" type="Node2D" unique_id=263803149]
+script = ExtResource("1_wq3yu")
 
 [node name="TileMap" type="TileMap" parent="." unique_id=328238019]
 tile_set = SubResource("TileSet_0q3kn")
@@ -154,3 +164,115 @@ position = Vector2(20, 359)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="main" unique_id=1418240388]
 position = Vector2(-1.5, 360.5)
 shape = SubResource("RectangleShape2D_hi604")
+
+[node name="Boxes" type="Node" parent="." unique_id=1343197071]
+
+[node name="box 1" type="StaticBody2D" parent="Boxes" unique_id=1307981575 groups=["Boxes"]]
+position = Vector2(88, 90)
+
+[node name="box 1" type="Area2D" parent="Boxes/box 1" unique_id=1234649544 groups=["Boxes"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boxes/box 1/box 1" unique_id=68960699]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_0q3kn")
+
+[node name="Sprite2D" type="Sprite2D" parent="Boxes/box 1" unique_id=1519831297]
+position = Vector2(-3.0994415e-06, -2.0000029)
+scale = Vector2(0.047448974, 0.047448974)
+texture = ExtResource("3_5p6vo")
+
+[node name="box 2" type="StaticBody2D" parent="Boxes" unique_id=1630120273 groups=["Boxes"]]
+position = Vector2(152, 90)
+
+[node name="box 2" type="Area2D" parent="Boxes/box 2" unique_id=1681324316 groups=["Boxes"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boxes/box 2/box 2" unique_id=150589000]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_0q3kn")
+
+[node name="Sprite2D" type="Sprite2D" parent="Boxes/box 2" unique_id=15587689]
+position = Vector2(-3.0994415e-06, -2.0000029)
+scale = Vector2(0.047448974, 0.047448974)
+texture = ExtResource("3_5p6vo")
+
+[node name="box 3" type="StaticBody2D" parent="Boxes" unique_id=1175413492 groups=["Boxes"]]
+position = Vector2(152, 170)
+
+[node name="box 3" type="Area2D" parent="Boxes/box 3" unique_id=1892638311 groups=["Boxes"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boxes/box 3/box 3" unique_id=1921966136]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_0q3kn")
+
+[node name="Sprite2D" type="Sprite2D" parent="Boxes/box 3" unique_id=201967082]
+position = Vector2(-3.0994415e-06, -2.0000029)
+scale = Vector2(0.047448974, 0.047448974)
+texture = ExtResource("3_5p6vo")
+
+[node name="box 4" type="StaticBody2D" parent="Boxes" unique_id=717553323 groups=["Boxes"]]
+position = Vector2(88, 170)
+
+[node name="box 4" type="Area2D" parent="Boxes/box 4" unique_id=174815509 groups=["Boxes"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boxes/box 4/box 4" unique_id=2029865766]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_0q3kn")
+
+[node name="Sprite2D" type="Sprite2D" parent="Boxes/box 4" unique_id=1853153562]
+position = Vector2(-3.0994415e-06, -2.0000029)
+scale = Vector2(0.047448974, 0.047448974)
+texture = ExtResource("3_5p6vo")
+
+[node name="mannequins" type="Node" parent="." unique_id=1823439904]
+
+[node name="mannequin 1" type="StaticBody2D" parent="mannequins" unique_id=25944300]
+visible = false
+position = Vector2(88, 90)
+
+[node name="Sprite2D" type="Sprite2D" parent="mannequins/mannequin 1" unique_id=2052304783]
+position = Vector2(0.5000005, -2.000002)
+scale = Vector2(0.08483753, 0.0830325)
+texture = ExtResource("4_wq3yu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mannequins/mannequin 1" unique_id=244002797]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_0q3kn")
+
+[node name="mannequin2" type="StaticBody2D" parent="mannequins" unique_id=1781197167]
+visible = false
+position = Vector2(152, 90)
+
+[node name="Sprite2D" type="Sprite2D" parent="mannequins/mannequin2" unique_id=113819931]
+position = Vector2(0.5000005, -2.000002)
+scale = Vector2(0.08483753, 0.0830325)
+texture = ExtResource("4_wq3yu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mannequins/mannequin2" unique_id=1676427882]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_0q3kn")
+
+[node name="mannequin3" type="StaticBody2D" parent="mannequins" unique_id=1214583580]
+visible = false
+position = Vector2(88, 170)
+
+[node name="Sprite2D" type="Sprite2D" parent="mannequins/mannequin3" unique_id=706616206]
+position = Vector2(0.5000005, -2.000002)
+scale = Vector2(0.08483753, 0.0830325)
+texture = ExtResource("4_wq3yu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mannequins/mannequin3" unique_id=1952617036]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_0q3kn")
+
+[node name="mannequin4" type="StaticBody2D" parent="mannequins" unique_id=1000879324]
+visible = false
+position = Vector2(152, 170)
+
+[node name="Sprite2D" type="Sprite2D" parent="mannequins/mannequin4" unique_id=1021258124]
+position = Vector2(0.5000005, -2.000002)
+scale = Vector2(0.08483753, 0.0830325)
+texture = ExtResource("4_wq3yu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mannequins/mannequin4" unique_id=795140226]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_0q3kn")

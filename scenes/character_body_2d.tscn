@@ -42,6 +42,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_3ci2m"]
 radius = 7.071068
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_nuabh"]
+radius = 27.0
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1404492533]
 script = ExtResource("1_g2brh")
 
@@ -51,10 +54,19 @@ sprite_frames = SubResource("SpriteFrames_3ci2m")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=370742537]
+[node name="Player_hitbox" type="CollisionShape2D" parent="." unique_id=370742537]
 position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_3ci2m")
 
 [node name="Camera2D2" type="Camera2D" parent="." unique_id=2118985828]
 zoom = Vector2(3, 3)
 position_smoothing_enabled = true
+
+[node name="Interaction_Area" type="Area2D" parent="." unique_id=1916607283]
+
+[node name="Interaction_shape" type="CollisionShape2D" parent="Interaction_Area" unique_id=1823922688]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_nuabh")
+
+[connection signal="area_entered" from="Interaction_Area" to="." method="_on_interaction_area_area_entered"]
+[connection signal="area_exited" from="Interaction_Area" to="." method="_on_interaction_area_area_exited"]
