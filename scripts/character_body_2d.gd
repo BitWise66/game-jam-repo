@@ -3,8 +3,7 @@ extends CharacterBody2D
 
 const SPEED = 150.0
 const JUMP_VELOCITY = -400.0
-
-var mannequine_factory = preload("res://scenes/mannequine_factory.tscn")
+var current_task = ""
 func _ready() -> void:
 	position.x = SceneManager.player_position.x
 	position.y = SceneManager.player_position.y
@@ -31,11 +30,21 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _process(delta: float) -> void:
-	for i in get_slide_collision_count():
-		var collider = get_slide_collision(i)
-		var room_name = collider.get_collider().name
-		print(room_name)
+	if Input.is_action_just_pressed("Do_action") and current_task:
+		if current_task.is_in_group("Boxes"):
+			print("signal emitted")
+			Eventbus.emit_signal("doing_task","building_mannequin",current_task.name)
+	print(current_task)	
+	for i in range(get_slide_collision_count()):
+		var collision = get_slide_collision(i)
+		var room_name = collision.get_collider().name
 		Eventbus.emit_signal("entered_door",room_name, position)
-
+		
 								
 	
+
+func _on_interaction_area_area_entered(area: Area2D) -> void:
+	current_task = area
+
+func _on_interaction_area_area_exited(area: Area2D) -> void:
+	current_task = ""
