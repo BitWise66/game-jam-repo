@@ -155,6 +155,20 @@ layer_1/tile_data = PackedInt32Array(1245223, 524288, 3, 1441824, 458752, 4, 983
 
 [node name="Doors" type="Node" parent="." unique_id=1159435946]
 
+[node name="house_door" type="StaticBody2D" parent="Doors" unique_id=116373139]
+position = Vector2(600, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doors/house_door" unique_id=454163254]
+position = Vector2(-611.5, 203.5)
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="house_door2" type="StaticBody2D" parent="Doors" unique_id=971944111]
+position = Vector2(600, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doors/house_door2" unique_id=1821355930]
+position = Vector2(-611.5, 203.5)
+shape = SubResource("RectangleShape2D_0wfyh")
+
 [node name="mannequine_factory_door" type="StaticBody2D" parent="Doors" unique_id=978641645]
 position = Vector2(587, 308)
 
