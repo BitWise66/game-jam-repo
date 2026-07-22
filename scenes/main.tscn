@@ -2,6 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://dg32872k3l8pn" path="res://scenes/character_body_2d.tscn" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://bjm18x6g3cmjk" path="res://assets/sprites/world_tileset.png" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://dkqa1dvv5qioq" path="res://scripts/daynightcycle.gd" id="3_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://bkpc1kjm4t2xn" path="res://assets/daynightcycle-gradient-texture.tres" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://je47l3glbtor" path="res://scenes/time_manager.tscn" id="5_tbgi4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sugp2"]
 texture = ExtResource("2_0wfyh")
@@ -162,13 +165,6 @@ position = Vector2(600, -104)
 position = Vector2(-611.5, 203.5)
 shape = SubResource("RectangleShape2D_0wfyh")
 
-[node name="house_door2" type="StaticBody2D" parent="Doors" unique_id=971944111]
-position = Vector2(600, -104)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Doors/house_door2" unique_id=1821355930]
-position = Vector2(-611.5, 203.5)
-shape = SubResource("RectangleShape2D_0wfyh")
-
 [node name="mannequine_factory_door" type="StaticBody2D" parent="Doors" unique_id=978641645]
 position = Vector2(587, 308)
 
@@ -178,3 +174,12 @@ shape = SubResource("RectangleShape2D_0wfyh")
 
 [node name="player" parent="." unique_id=1404492533 instance=ExtResource("1_o5qli")]
 position = Vector2(587, 308)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=696789763]
+position = Vector2(600, -104)
+color = Color(0.13182732, 0.21242097, 0.32667017, 1)
+script = ExtResource("3_jyhfs")
+gradient = ExtResource("4_tbgi4")
+INGAME_SPEED = 50
+
+[node name="Time_manager" parent="." unique_id=899727036 instance=ExtResource("5_tbgi4")]

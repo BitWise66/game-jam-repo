@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Eventbus="*uid://bovsvacgtp3xl"
 SceneManager="*uid://q8uafaixix2a"
+NpcManager="*uid://cbf423lta1a12"
 
 [display]
 
@@ -28,6 +29,7 @@ window/stretch/aspect="expand"
 [global_group]
 
 Boxes=""
+mannequin=""
 
 [input]
 

@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://deen4y3q4hlmp"]
 
+[ext_resource type="Script" uid="uid://daaggoesdfmwd" path="res://scripts/npc.gd" id="1_6xvi5"]
 [ext_resource type="Texture2D" uid="uid://br7f0dcxpl72r" path="res://assets/sprites/slime_purple.png" id="1_mhefn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nuabh"]
+size = Vector2(14, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6xvi5"]
 atlas = ExtResource("1_mhefn")
@@ -42,6 +46,11 @@ animations = [{
 size = Vector2(14, 12.5)
 
 [node name="npc" type="CharacterBody2D" unique_id=296638062]
+script = ExtResource("1_6xvi5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1011854767]
+position = Vector2(0, 9)
+shape = SubResource("RectangleShape2D_nuabh")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1199832966]
 texture_filter = 1
@@ -49,6 +58,16 @@ position = Vector2(0, 3)
 sprite_frames = SubResource("SpriteFrames_nuabh")
 autoplay = "default"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=722141323]
+[node name="Npc" type="Area2D" parent="." unique_id=1801586021]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Npc" unique_id=722141323]
 position = Vector2(0, 8.75)
 shape = SubResource("RectangleShape2D_0q3kn")
+
+[node name="name" type="Label" parent="." unique_id=1584449958]
+visible = false
+offset_left = -22.0
+offset_top = -25.0
+offset_right = 22.0
+offset_bottom = -2.0
+text = "name"
