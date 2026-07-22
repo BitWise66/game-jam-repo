@@ -7,13 +7,13 @@ var main = preload("res://scenes/main.tscn")
 var player_position = Vector2(587,308)
 var player_main_position = Vector2()
 var current_time
-var room_dict = {"mannequin_factory_door" : mannequine_factory}
+var room_dict = {"mannequine_factory_door" : mannequine_factory}
 func _ready() -> void:
 	Eventbus.connect("entered_door",on_door_entered)
 
 
 func on_door_entered(room,main_position):
-	get_tree().change_tree_to_packed(room_dict[room])
+	get_tree().change_scene_to_packed(room_dict[room])
 	player_main_position = main_position
 	if room == "main":
 		player_position = player_main_position

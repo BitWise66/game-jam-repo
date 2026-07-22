@@ -169,6 +169,7 @@ shape = SubResource("RectangleShape2D_0wfyh")
 position = Vector2(587, 308)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Doors/mannequine_factory_door" unique_id=927860064]
+visible = false
 position = Vector2(-611.5, 203.5)
 shape = SubResource("RectangleShape2D_0wfyh")
 
