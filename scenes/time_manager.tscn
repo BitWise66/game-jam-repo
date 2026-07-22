@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://je47l3glbtor"]
+
+[ext_resource type="Script" uid="uid://bht758c5uun4o" path="res://scripts/time_manager.gd" id="1_ebsuv"]
+
+[node name="Time_manager" type="CanvasLayer" unique_id=899727036]
+script = ExtResource("1_ebsuv")
+
+[node name="Hour +minutes" type="Label" parent="." unique_id=1899355301]
+offset_left = 1.0
+offset_top = 6.0
+offset_right = 187.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 49
+text = "HELLO"
+
+[node name="Day" type="Label" parent="." unique_id=101786814]
+offset_left = 1.0
+offset_top = 78.0
+offset_right = 169.0
+offset_bottom = 154.0
+theme_override_font_sizes/font_size = 49
+text = "HELLO"
